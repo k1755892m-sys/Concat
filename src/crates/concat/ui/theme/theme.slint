@@ -74,7 +74,7 @@ export global Theme {
     /// name is the English word Settings shows for it, and the id it is
     /// remembered under in settings.json, lower-cased; the dialog holds the
     /// same list wrapped for translation, in this order.
-    out property <[string]> accent-names: ["Lime", "Sky", "Violet", "Rose", "Amber", "Mint"];
+    out property <[string]> accent-names: ["Cyan", "Sky", "Violet", "Rose", "Amber", "Mint"];
     /// The playhead's colour when one was picked by hand in Settings >
     /// Appearance, in place of the palette's own. Read only while
     /// `playhead-is-custom`, and one colour under both palettes, for the
@@ -115,11 +115,11 @@ export global Theme {
     /// side of it are the dense readout and the panel title. `xl` is for the
     /// few lines that are content rather than chrome — a project's name in a
     /// list — and `display` is the launch screen's heading and nothing else.
-    out property <length> fs-xs: 10px;
-    out property <length> fs-sm: 11px;
-    out property <length> fs: 12px;
-    out property <length> fs-lg: 13px;
-    out property <length> fs-xl: 14px;
+    out property <length> fs-xs: 11px;
+    out property <length> fs-sm: 12px;
+    out property <length> fs: 13px;
+    out property <length> fs-lg: 14px;
+    out property <length> fs-xl: 15px;
     out property <length> fs-input: 15px;
     out property <length> fs-display: 34px;
     /// Sentences that wrap - a hint under a control, a note in a dialog.
@@ -127,7 +127,7 @@ export global Theme {
     /// glance: a paragraph is read word by word, and at 11px, dim, on a
     /// monitor without high DPI, the strokes break up and the words look
     /// broken. Paired with `fg-muted`, never the dimmer `fg-dim`.
-    out property <length> fs-prose: 13px;
+    out property <length> fs-prose: 14px;
 
     // The weights the design actually calls for, uncompensated.
     //
@@ -159,10 +159,10 @@ export global Theme {
     out property <length> r-xl: 16px;
 
     // metrics
-    out property <length> h: 28px;        // standard control height
-    out property <length> gap: 6px;
+    out property <length> h: 30px;        // standard control height
+    out property <length> gap: 8px;
     out property <length> pad: 14px;      // panel horizontal padding
-    out property <length> label-w: 62px;
+    out property <length> label-w: 68px;
 
     // ── surfaces ─────────────────────────────────────────────────────────
     out property <color> panel: dark ? Dark.panel : Light.panel;

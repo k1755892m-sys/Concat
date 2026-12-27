@@ -766,7 +766,7 @@
   "settings.library": "New effects from cc剪辑",
   "settings.libraryHint": "On, the shelves show everything cc剪辑's library has. Each item is downloaded when you pick it, and stays on this computer. Off, the shelves keep what they have.",
   "settings.light": "Light",
-  "settings.lime": "Lime",
+  "settings.lime": "Cyan",
   "settings.lineAcrossLanesMarks": "The line across the lanes that marks the current time. Pick any colour for it, or the first dot to go back to the theme's own.",
   "settings.listeningOnConnected": "Listening on {0} · {1} connected",
   "settings.logDebug": "Debug",

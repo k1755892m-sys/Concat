@@ -766,7 +766,7 @@
   "settings.library": "来自 cc剪辑 的新效果",
   "settings.libraryHint": "开启后，货架会显示 cc剪辑 资源库中的全部内容。每一项在你选用时下载，并保存在这台电脑上。关闭后，货架保持现有内容。",
   "settings.light": "浅色",
-  "settings.lime": "青柠",
+  "settings.lime": "青蓝",
   "settings.lineAcrossLanesMarks": "横跨轨道、标记当前时间的那条线。可为它选择任意颜色，或点第一个圆点回到主题自带的颜色。",
   "settings.listeningOnConnected": "正在监听 {0} · 已连接 {1} 个",
   "settings.logDebug": "调试",

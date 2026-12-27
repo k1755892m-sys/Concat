@@ -63,18 +63,18 @@ component MenuLabel inherits Rectangle {
 
     callback clicked();
 
-    width: text.preferred-width + 16px;
+    width: text.preferred-width + 20px;
     border-radius: Theme.r-sm;
     background: (root.current || touch.has-hover) ? Theme.field : Colors.transparent;
 
     animate background { duration: 100ms; easing: cubic-bezier(0.4, 0, 0.2, 1); }
 
     text := Text {
-        x: 8px;
+        x: 10px;
         y: (parent.height - self.height) / 2;
         text: root.label;
         color: (root.current || touch.has-hover) ? Theme.fg : Theme.fg-muted;
-        font-size: Theme.fs;
+        font-size: Theme.fs-lg;
     }
 
     touch := TouchArea {
@@ -88,8 +88,8 @@ component HeaderIconButton inherits Rectangle {
 
     callback clicked();
 
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     border-radius: Theme.r-sm;
     background: touch.has-hover ? Theme.field : Colors.transparent;
 
@@ -99,7 +99,7 @@ component HeaderIconButton inherits Rectangle {
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
         glyph: root.glyph;
-        size: 14px;
+        size: 17px;
         tint: touch.has-hover ? Theme.fg : Theme.fg-muted;
     }
 
@@ -170,7 +170,7 @@ export component TitleBar inherits Rectangle {
     callback add-pane(kind: PaneKind);
     callback export-clicked();
 
-    height: 32px;
+    height: 36px;
     // The window's ground, not a panel's: the strip is the frame the panes
     // float in, and it reads as one with the gutters between them.
     background: root.deep ? Theme.launch-page : Theme.page;
@@ -343,8 +343,8 @@ export component TitleBar inherits Rectangle {
             padding-left: 4px;
 
             export-button := Rectangle {
-                width: label.width + icon.width + 26px;
-                height: 24px;
+                width: label.width + icon.width + 30px;
+                height: 28px;
                 border-radius: Theme.r-sm;
                 background: export-touch.has-hover ? Theme.accent-hover : Theme.accent;
 
@@ -354,7 +354,7 @@ export component TitleBar inherits Rectangle {
                     x: 9px;
                     y: (parent.height - self.height) / 2;
                     glyph: Glyph.export;
-                    size: 12px;
+                    size: 14px;
                     tint: Theme.on-accent;
                 }
 
@@ -363,7 +363,7 @@ export component TitleBar inherits Rectangle {
                     y: (parent.height - self.height) / 2;
                     text: I18n.t("common.export");
                     color: Theme.on-accent;
-                    font-size: Theme.fs;
+                    font-size: Theme.fs-lg;
                     font-weight: Theme.weight-title;
                 }
 
@@ -413,7 +413,7 @@ export component TitleBar inherits Rectangle {
             Text {
                 text: root.project-name;
                 color: Theme.fg-muted;
-                font-size: Theme.fs;
+                font-size: Theme.fs-lg;
             }
         }
 
@@ -422,7 +422,7 @@ export component TitleBar inherits Rectangle {
             Text {
                 text: root.status;
                 color: Theme.fg-dim;
-                font-size: Theme.fs-xs;
+                font-size: Theme.fs-sm;
             }
         }
     }

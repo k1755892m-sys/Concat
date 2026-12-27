@@ -94,32 +94,32 @@ component RailItem inherits Rectangle {
     border-radius: Theme.r-sm;
     // The current page is lifted by value and not by the accent, which is
     // for what acts.
-    background: root.current ? Theme.field
+    background: root.current ? Theme.accent-soft
         : touch.has-hover ? Theme.raised : Colors.transparent;
 
     animate background { duration: 120ms; easing: cubic-bezier(0.4, 0, 0.2, 1); }
 
     // The mark and the name share one tint, so an item lights up as one
     // thing under the pointer.
-    property <brush> tint: (root.current || touch.has-hover) ? Theme.fg : Theme.fg-muted;
+    property <brush> tint: root.current ? Theme.accent : touch.has-hover ? Theme.fg : Theme.fg-muted;
 
     animate tint { duration: 140ms; easing: cubic-bezier(0.4, 0, 0.2, 1); }
 
     Icon {
         x: (parent.width - self.width) / 2;
-        y: root.named ? root.height / 2 - 15px : (root.height - self.height) / 2;
+        y: root.named ? root.height / 2 - 20px : (root.height - self.height) / 2;
         glyph: root.glyph;
-        size: root.named ? 14px : 16px;
+        size: root.named ? 20px : 22px;
         tint: root.tint;
     }
 
     if root.named: name := Text {
         x: 1px;
-        y: root.height / 2 + 2px;
+        y: root.height / 2 + 5px;
         width: root.width - 2px;
         text: root.label;
         color: root.tint;
-        font-size: Theme.fs-xs;
+        font-size: Theme.fs-sm;
         horizontal-alignment: center;
         overflow: elide;
 
@@ -1944,14 +1944,14 @@ export component MediaPane inherits Rectangle {
     property <int> effects-shelf: root.audio-shelf ? 2 : 1;
 
     /// The rail of pages. As wide as "Transitions" needs.
-    property <length> rail-w: 68px;
+    property <length> rail-w: 82px;
     /// What each of the eleven items gets of the rail's height: roomy where
     /// there is room, names kept as long as they fit, then the marks alone,
     /// and only then does the rail scroll.
     property <length> item-fit: Math.floor((root.height - 8px) / 11px) * 1px;
-    property <bool> named: root.item-fit >= 36px;
-    property <length> item-h: root.named ? Math.min(46px, root.item-fit)
-        : Math.max(30px, root.item-fit);
+    property <bool> named: root.item-fit >= 44px;
+    property <length> item-h: root.named ? Math.min(58px, root.item-fit)
+        : Math.max(34px, root.item-fit);
 
     /// The page's name, over it.
     property <string> page-title: root.tab == 0 ? I18n.t("common.media")
@@ -1996,6 +1996,7 @@ export component MediaPane inherits Rectangle {
 
                 VerticalLayout {
                     padding: 4px;
+                    spacing: 2px;
                     alignment: start;
                     RailItem {
                         height: root.item-h;

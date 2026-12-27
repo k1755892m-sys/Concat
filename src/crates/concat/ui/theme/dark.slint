@@ -79,12 +79,12 @@ export global Dark {
     // separating a pane from the ground; without one the value step has to do
     // all of it, and a darker ladder leaves the panes reading as holes in the
     // window rather than as surfaces on it.
-    out property <color> panel: #212123;
-    out property <color> raised: #2b2b2e;
-    out property <color> well: #19191b;
-    out property <color> field: #323235;
-    out property <color> field-hover: #3b3b3e;
-    out property <color> field-active: #46464a;
+    out property <color> panel: #26262b;
+    out property <color> raised: #313138;
+    out property <color> well: #1d1d21;
+    out property <color> field: #3a3a41;
+    out property <color> field-hover: #45454d;
+    out property <color> field-active: #51515a;
 
     // the launch screen's own ladder — a deeper cut of the one above
     //
@@ -108,13 +108,13 @@ export global Dark {
     out property <color> launch-field-active: #313138;
 
     // hairlines — white-alpha, so they hold on panel, well, and ground alike.
-    out property <color> line: #ffffff1a;         // rgb(255 255 255 / 0.1)
-    out property <color> line-strong: #ffffff33;  // rgb(255 255 255 / 0.2)
+    out property <color> line: #ffffff24;         // rgb(255 255 255 / 0.1)
+    out property <color> line-strong: #ffffff40;  // rgb(255 255 255 / 0.2)
 
     // text
-    out property <color> fg: #f5f5f7;
-    out property <color> fg-muted: #a1a1a6;
-    out property <color> fg-dim: #6e6e73;
+    out property <color> fg: #fafafc;
+    out property <color> fg-muted: #c4c4cc;
+    out property <color> fg-dim: #94949c;
     // One step past `fg`, away from the ground: pure white here, pure black
     // on the light palette. For the one button whose fill *is* the ink —
     // the launch screen's Create — where hover has to mean more contrast
@@ -136,7 +136,7 @@ export global Dark {
     // The same order as `light.slint` and as `accent-names` in theme.slint,
     // which is where each one's name lives.
     out property <[Accent]> accents: [
-        { accent: #cbf53f, hover: #d9ff63, soft: #cbf53f33, on: #15220a },   // lime
+        { accent: #14c8dc, hover: #45d9ea, soft: #14c8dc33, on: #04262b },   // cyan (cc剪辑 default, CapCut-like)
         { accent: #5fb8ff, hover: #82c9ff, soft: #5fb8ff33, on: #061c33 },   // sky
         { accent: #b394ff, hover: #c6b0ff, soft: #b394ff33, on: #1d0f3d },   // violet
         { accent: #ff6fa3, hover: #ff8fb8, soft: #ff6fa333, on: #38091c },   // rose
@@ -176,12 +176,12 @@ export global Dark {
     // header strip of every clip and the ground of every card's badge, and
     // at full chroma a stack of eight tracks shouts. Darker, they still say
     // the kind and let the white ink on them read.
-    out property <color> kind-video: #3373d1;
-    out property <color> kind-video-well: #142238;
+    out property <color> kind-video: #3f8ae0;
+    out property <color> kind-video-well: #17304f;
     // Green, and a step off the lime accent so a selected sound clip still
     // reads as selected; the waveform below is a wash of this hue.
-    out property <color> kind-audio: #34c46f;
-    out property <color> kind-audio-well: #12301c;
+    out property <color> kind-audio: #35d17c;
+    out property <color> kind-audio-well: #143a22;
     out property <color> kind-image: #9f63d6;
     out property <color> kind-image-well: #2a1e34;
     out property <color> kind-text: #cf5a99;
@@ -202,8 +202,8 @@ export global Dark {
     out property <color> kind-effect-well: #3d1913;
     out property <color> kind-adjustment: #d153e0;
     out property <color> kind-adjustment-well: #36173b;
-    out property <color> kind-transition: #8fc23a;
-    out property <color> kind-transition-well: #24300f;
+    out property <color> kind-transition: #ef8f3c;
+    out property <color> kind-transition-well: #3d2510;
     // A shape wears amber: warm where every medium is cool, so a square
     // over the picture is told from the picture's own clips at a glance,
     // and the colour the consumer editors already give their shapes.
@@ -234,25 +234,25 @@ export global Dark {
     // still reads as a well cut into the pane, and a clip's own dark ground
     // now sits *on* something rather than floating in a hole. Both stay well
     // under `panel`, or the empty stretches would read as content.
-    out property <color> lane: #1a1a1c;
-    out property <color> lane-alt: #1e1e20;
+    out property <color> lane: #1e1e22;
+    out property <color> lane-alt: #26262b;
     // The ruler is its own surface, not the first row of the stack: a step
     // under the darker lane, so the strip carrying the timestamps reads as
     // the floor of the pane and the banding starts below it. It followed
     // `raised` before, which put it above the panel and made it the brightest
     // thing in the pane — the opposite of what a ruler should be.
-    out property <color> ruler: #171719;
+    out property <color> ruler: #1a1a1e;
     /// The vertical rules. 6% white was set against a lane that was still a
     /// dark grey, and all but vanished when the lanes went black — a grid that
     /// costs elements and reads as nothing. 14% clears both of the tones the
     /// lanes now carry while staying under `line-strong`, so the rules place a
     /// clip without competing with it.
-    out property <color> grid: #ffffff24;
+    out property <color> grid: #ffffff30;
     // Lime: the palette's second accent, as a colour of its own rather than
     // a read of the accent, so a change of accent leaves the playhead where the
     // eye learnt to find it. Settings > Appearance can put any colour in its
     // place (theme.slint, `playhead-custom`).
-    out property <color> playhead: #cbf53f;
+    out property <color> playhead: #14c8dc;
     // Drawn on the audio clip's own dark ground, so it is a light wash of the
     // kind's hue rather than the vivid mark itself.
     out property <color> wave: #a7f0c2b3;      // 0.7 alpha
@@ -329,6 +329,6 @@ export global Dark {
 
     // window ground the panes float on — a shade under the darkest panel so
     // the gutters read as gaps and not as seams
-    out property <color> page: #151517;
-    out property <color> page-fg-muted: #a1a1a6;
+    out property <color> page: #17171a;
+    out property <color> page-fg-muted: #c4c4cc;
 }
