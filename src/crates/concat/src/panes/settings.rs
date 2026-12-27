@@ -739,14 +739,11 @@ impl SettingsPane {
     /// Asks GitHub for the releases on a worker; the answer comes back as
     /// [`SettingsMsg::UpdatesFetched`].
     fn check_updates(&mut self) {
-        if self.checking {
-            return;
-        }
-        self.checking = true;
-        self.update_status = t("settings.checkingForUpdates");
-        spawn_long(updates::fetch_releases, |studio, _, _, result| {
-            studio.handle(Msg::Settings(SettingsMsg::UpdatesFetched(result)));
-        });
+        // cc剪辑: the upstream release feed would offer official Concat
+        // builds and install one over this fork, so checking is off.
+        self.checked = true;
+        self.checking = false;
+        self.update_status = t("settings.ccNoUpdateCheck");
     }
 
     /// Fetches the chosen release's package for this machine on a worker,
