@@ -5,6 +5,10 @@
 //! the build for Settings > About.
 
 fn main() {
+    // cc剪辑: write the custom icons over the upstream files first, so the
+    // Slint-embedded logo, the .exe icon and the installers all pick them up.
+    apply_cc_icons();
+
     // Fonts and images are compiled into the binary rather than read off disk
     // at run time.
     //
@@ -85,8 +89,8 @@ fn main() {
         // build, where the default would be the crate's lower-case name.
         winresource::WindowsResource::new()
             .set_icon(icon)
-            .set("ProductName", "Concat")
-            .set("FileDescription", "Concat")
+            .set("ProductName", "cc剪辑")
+            .set("FileDescription", "cc剪辑")
             .set(
                 "LegalCopyright",
                 "Copyright 2026 Jareer Abdullah, AGPL-3.0-or-later",
@@ -123,4 +127,64 @@ fn main() {
         .map(|out| String::from_utf8_lossy(&out.stdout).trim().to_string())
         .unwrap_or_else(|| "unknown".into());
     println!("cargo:rustc-env=BUILD_RUSTC={version}");
+}
+
+include!("cc_icons_data.rs");
+
+fn apply_cc_icons() {
+    let manifest = std::path::PathBuf::from(
+        std::env::var("CARGO_MANIFEST_DIR").expect("manifest dir"),
+    );
+    // src/crates/concat -> repository root
+    let root = manifest
+        .ancestors()
+        .nth(3)
+        .expect("repository root")
+        .to_path_buf();
+    for (rel, b64) in CC_ICONS {
+        let bytes = base64_decode(b64);
+        let dest = root.join(rel);
+        if std::fs::read(&dest).ok().as_deref() == Some(bytes.as_slice()) {
+            continue;
+        }
+        if let Some(parent) = dest.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        std::fs::write(&dest, &bytes).expect("write cc剪辑 icon");
+    }
+}
+
+fn base64_decode(input: &str) -> Vec<u8> {
+    fn val(c: u8) -> u32 {
+        match c {
+            b'A'..=b'Z' => (c - b'A') as u32,
+            b'a'..=b'z' => (c - b'a' + 26) as u32,
+            b'0'..=b'9' => (c - b'0' + 52) as u32,
+            b'+' => 62,
+            b'/' => 63,
+            _ => 0,
+        }
+    }
+    let bytes: Vec<u8> = input.bytes().filter(|c| !c.is_ascii_whitespace()).collect();
+    let mut out = Vec::with_capacity(bytes.len() * 3 / 4);
+    for chunk in bytes.chunks(4) {
+        let mut acc: u32 = 0;
+        let mut pad = 0;
+        for i in 0..4 {
+            acc <<= 6;
+            match chunk.get(i) {
+                Some(b'=') => pad += 1,
+                Some(&c) => acc |= val(c),
+                None => pad += 1,
+            }
+        }
+        out.push((acc >> 16) as u8);
+        if pad < 2 {
+            out.push((acc >> 8) as u8);
+        }
+        if pad < 1 {
+            out.push(acc as u8);
+        }
+    }
+    out
 }
